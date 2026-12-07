@@ -1,7 +1,17 @@
 ---
 created: "2026-12-07T15:16:23Z"
-modified: "2026-12-07T15:16:23Z"
+modified: "2026-12-07T15:21:35Z"
 ---
-**clause** (/klɔːz/) is a grammatical unit built around a subject and a finite verb. It can stand alone as a sentence or function as part of a larger sentence. The structural role is comparable to a [[stanza]]: a clause divides a sentence into grammatical units, while a stanza divides a poem into groups of lines. [Oxford Advanced Learner’s Dictionary, “clause”](https://www.oxfordlearnersdictionaries.com/definition/english/clause) · [“stanza”](https://www.oxfordlearnersdictionaries.com/definition/english/stanza)
+**clause** (/klɔːz/) can mean a distinct section of a discourse or piece of writing, especially a separate article or provision in a formal document. A clause commonly sets out a condition, rule, right, or obligation in a contract, will, statute, or similar text. [Merriam-Webster, “clause,” sense 2](https://www.merriam-webster.com/dictionary/clause)
 
-For example, **when the rain stopped** is a dependent clause, while **we left** is an independent clause in the sentence **When the rain stopped, we left**.
+This sense is structurally similar to a [[stanza]]: both are defined sections within a larger text. A stanza groups lines in a poem, while this sense of **clause** divides formal prose into articles or provisions.
+
+## Examples
+
+> a clause in a contract
+
+[Merriam-Webster, “clause”](https://www.merriam-webster.com/dictionary/clause)
+
+## Grammar sense
+
+In grammar, **clause** also refers to a group of words containing a subject and a verb. It can form a sentence or part of one. For example, **when the rain stopped** is a dependent clause and **we left** is an independent clause in **When the rain stopped, we left**. [Oxford Advanced Learner’s Dictionary, “clause”](https://www.oxfordlearnersdictionaries.com/definition/english/clause)
