@@ -1,8 +1,16 @@
 ---
 created: "2026-12-07T14:59:50Z"
-modified: "2026-12-07T14:59:50Z"
+modified: "2026-12-07T15:02:38Z"
 ---
 **conjure** (/ˈkʌndʒə(r)/) means to make something seem to appear by, or as if by, magic. It commonly describes a magician’s trick. In the phrasal verb **conjure up**, it can also mean to cause an image, memory, or idea to come to mind. [Oxford Advanced Learner’s Dictionary, “conjure”](https://www.oxfordlearnersdictionaries.com/definition/english/conjure) · [Cambridge Dictionary, “conjure”](https://dictionary.cambridge.org/us/dictionary/english/conjure)
+
+## Lyric example
+
+In *Operation Fake Waves*, the singer uses **conjuring** figuratively to describe creating a destructive force and directing it at an opponent.
+
+> I’ll be tearing up your legacy by conjuring a hurricane
+
+[Operation Fake Waves, lyrics](https://arknights.fandom.com/wiki/Operation_Fake_Waves) · [Lyric video](https://www.youtube.com/watch?v=DZxqpT2CDyw)
 
 ## Comparison
 
