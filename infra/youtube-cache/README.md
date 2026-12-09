@@ -2,6 +2,8 @@
 
 `template.yaml` creates a private S3 bucket, its TLS-only policy, a scoped IAM managed policy, and (when exact trust parameters are supplied) a Codex runtime role and an OIDC provider. No access keys or YouTube cookies are provisioned. The template and scripts contain no history or transcripts.
 
+This stack manages the vault's legacy YouTube archive and its `cache/v1/` keys. Current collection uses Workers Bridge MCP, whose S3 cache uses `youtube/` keys and requires a policy scoped to those keys. Keep the legacy objects available for recovery. [MCP cache configuration](https://github.com/yuitof/mcp-workers-bridge/blob/main/docs/manual.md#youtube-cache)
+
 ## Deploy or update
 
 With your local AWS deployment identity configured:
@@ -9,12 +11,11 @@ With your local AWS deployment identity configured:
 ```bash
 aws sts get-caller-identity --region us-west-1
 bash infra/youtube-cache/deploy.sh
-bash tools/youtube/run.sh sync
 ```
 
-The deployment script fixes the region to `us-west-1`, defaults the stack name to `english-vault-youtube-cache`, and can be rerun for updates. It initializes an empty manifest only when one does not exist, and writes the bucket/region into ignored `.codex/tmp/youtube/s3-config.json`. `YOUTUBE_CACHE_STACK` overrides the stack name. The sync command uploads the existing history index and readable referenced transcripts only; it neither collects fresh history nor downloads captions.
+The deployment script fixes the region to `us-west-1`, defaults the stack name to `english-vault-youtube-cache`, and can be rerun for updates. It initializes an empty legacy manifest only when one does not exist, and writes the bucket and region into ignored `.codex/tmp/youtube/s3-config.json`. `YOUTUBE_CACHE_STACK` overrides the stack name.
 
-For Cloud tasks, set `YOUTUBE_CACHE_BUCKET` to the `BucketName` output and use standard AWS credential-provider configuration. The Python client always uses `us-west-1` with SigV4 signing. Prefer the Cloud environment's AWS OIDC connection; never transfer local administrator credentials. Allow the exact `BucketEndpoint` stack output and `sts.us-west-1.amazonaws.com` through the Cloud network controls. AWS SDK credentials must work with boto3; opaque network-secret placeholders are unsuitable for signing AWS requests.
+The archived collector used `YOUTUBE_CACHE_BUCKET` with the `BucketName` output and standard AWS credential-provider configuration. Use a scoped AWS OIDC connection for Cloud archive access. The exact `BucketEndpoint` stack output and `sts.us-west-1.amazonaws.com` are the relevant hosts for Cloud network controls.
 
 ## Scoped Cloud identity
 
@@ -51,16 +52,15 @@ This creates the stack-named runtime role, attaches the scoped policy, registers
 
 `DeletionPolicy: Retain` and `UpdateReplacePolicy: Retain` protect the bucket and TLS policy if the stack is deleted or replaced. Rerunning `deploy.sh` against the existing stack updates it idempotently. Deleting a stack does not delete the data or stop S3 storage charges. Recreating a deleted stack generates a **new bucket**; to keep the retained old bucket managed, use CloudFormation resource import rather than assuming a new stack adopts it. Alternatively configure the existing bucket for cache reads after explicitly reviewing its ownership/policy.
 
-Versioning preserves older manifest/transcript versions. No automatic expiration is configured. If recovery is needed, inspect prior object versions with an administrative identity, restore the desired version, and rerun sync. Runtime credentials cannot delete versions. Storage and request charges follow normal S3 pricing; this stack creates no always-running compute.
+Versioning preserves older manifest and transcript versions. No automatic expiration is configured. For recovery, inspect prior object versions with an authorized administrative identity and restore the desired version. Runtime credentials cannot delete versions. Storage and request charges follow normal S3 pricing. [Archived collector and recovery workflow](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/blob/6a65db066019238c6b25021437e3a234df7f9a66/docs/youtube-cloud.md)
 
 ## Validation
 
 ```bash
 aws cloudformation validate-template --region us-west-1 \
   --template-body file://infra/youtube-cache/template.yaml
-.codex/tmp/youtube/.venv/bin/python -m unittest discover -s tests/youtube -v
 ```
 
-After deployment inspect encryption, public-access blocking, ownership controls, versioning, and bucket-policy public status with `aws s3api`. Run sync, then test restoration into an isolated empty cache using the same SDK configuration, with the YouTube API unavailable. Verify that S3 contains only the allowed manifest/transcript keys. Never validate by uploading real session cookies.
+After deployment inspect encryption, public-access blocking, ownership controls, versioning, and bucket-policy public status with `aws s3api`. Verify that archive objects use the allowed manifest and transcript keys.
 
 References: [CloudFormation S3 resource](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html), [S3 conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html), [Codex Cloud AWS/OIDC support](https://learn.chatgpt.com/docs/environments/cloud-environments#access-cloud-resources-with-oidc).

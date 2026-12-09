@@ -1,12 +1,14 @@
 # Private Reddit cache in S3
 
+This stack manages the legacy Reddit archive. Workers Bridge MCP handles current Reddit reads. [Archived collector and recovery workflow](https://github.com/yuitof/encyclopedic_knowledge_of_english_language/blob/6a65db066019238c6b25021437e3a234df7f9a66/docs/reddit.md)
+
 This optional stack creates a separate encrypted, versioned bucket in **us-west-1**, with public access blocked, TLS required and retained data on stack deletion. It does not deploy a collector, collect account data, change the bridge or connect to the website build.
 
 ```bash
 bash infra/reddit-cache/deploy.sh
 ```
 
-Deployment requires the user's AWS deployment authorization. The script saves noncredential outputs only to ignored `.codex/tmp/reddit/s3-config.json`. The stack was deployed on 2026-11-18; local conditional empty-manifest write/read passed. The initial HTTP route was blocked by Reddit; the subsequent explicitly authorized local Chrome workflow successfully uploaded validated real source snapshots. Account membership, exact source counts and validation evidence remain private. Use `REDDIT_CACHE_BUCKET` in Cloud instead of copying local AWS credentials.
+Deployment requires the user's AWS deployment authorization. The script saves noncredential outputs only to ignored `.codex/tmp/reddit/s3-config.json`. The stack was deployed on 2026-11-18. A local conditional manifest write and read passed, and a subsequent authorized local Chrome workflow uploaded validated source snapshots. Account membership, exact source counts and validation evidence remain private.
 
 `CacheAccessPolicyArn` grants only `s3:GetObject`/`s3:PutObject` under:
 
@@ -19,15 +21,7 @@ There is no bucket listing, delete, credential storage or whole-directory sync. 
 
 Attach this managed policy to the existing scoped runtime role through the optional `RedditCacheAccessPolicyArn` parameter in [the shared role template](../cloud-runtime/template.yaml). Existing YouTube/X policies and bridge grants remain separate. The optional standalone OIDC role requires exact issuer/audience/subject bindings like the X cache stack; it has no bridge permissions by itself. Save/apply the Cloud connection and verify its STS identity before claiming it uses an updated role.
 
-Configure `REDDIT_CACHE_BUCKET` and `REDDIT_ACCOUNT` (the lowercase username) in a new task for cache-only reuse; a Reddit session is not needed for existing sources. Supply `REDDIT_STORAGE_STATE_JSON` separately for live collection through the bridge. Preserve ordinary S3 proxy/CA settings; S3 does not go through the Reddit proxy.
-
-```bash
-bash tools/reddit/run.sh doctor
-bash tools/reddit/run.sh sync
-bash tools/reddit/run.sh search 'phrase'
-```
-
-`doctor` checks configuration, not permissions or durability. Confirm successful sync and restoration using the same private bucket/identity. AccessDenied is an AWS policy failure; do not renew Reddit cookies in response. See [the collector guide](../../docs/reddit.md) for coverage, transport and privacy boundaries.
+The archived collector used `REDDIT_CACHE_BUCKET` and `REDDIT_ACCOUNT` (the lowercase username) for storage. Use a scoped AWS OIDC identity for Cloud archive access and preserve the ordinary S3 proxy and CA settings.
 
 Deployment status on 2026-11-18: the bucket stack is CREATE_COMPLETE and the Reddit policy is attached through the UPDATE_COMPLETE shared-runtime stack. The measured Cloud STS role was `english-vault-cloud-runtime`; local empty validation-manifest write/read passed. At that initial acceptance, Cloud S3 I/O and real-source durability were untested because the Cloud task hit its usage limit and local bridge requests returned HTTP 403. No account archive was uploaded during that initial check. The later local Chrome acceptance below establishes real-source persistence; Cloud I/O remains untested. Cookies and raw pages are never uploaded.
 

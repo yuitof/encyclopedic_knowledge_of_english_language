@@ -20,18 +20,8 @@ Device-specific `workspace.json`/`workspace-mobile.json`, caches, and trash are 
 
 Original text uses CC BY-SA 4.0; see `CONTENT-LICENSE.md` and `LICENSE`. Third-party material retains its own rights. The source history still includes earlier website code and vault versions.
 
-## YouTube notes with Cloud Codex
+## YouTube, X, and Reddit sources
 
-Use the tracked [agent procedure](AGENTS.md) and [Cloud setup guide](docs/youtube-cloud.md). The workflow refreshes authenticated account history and caches English transcripts outside Git in `.codex/tmp/youtube/`, backed by a private [CloudFormation-managed S3 bucket](infra/youtube-cache/README.md) in `us-west-1` for reuse across tasks. YouTube login is separate from GitHub and AWS authorization, and live Cloud access must be verified during setup. No watch history, bulk transcripts, or session credentials belong in GitHub; session credentials also stay out of S3.
+The vault's [agent instructions](AGENTS.md) cover source search, quotation, and note editing. Keep account sessions and source caches private. [Workers Bridge MCP setup](https://github.com/yuitof/mcp-workers-bridge) · [Codex Cloud configuration](https://github.com/yuitof/mcp-workers-bridge/blob/main/docs/codex-cloud.md)
 
-The opt-in [Cloudflare Workers client](docs/service-bridge-workers-client.md) probes the Access-protected Worker, runs signed-out YouTube caption tests, and connects the X and Reddit collectors through fixed Gateway-backed relay operations. The Lambda `bridge` commands are deprecated and print a warning directing callers to `workers`.
-
-## X collections and cached sources
-
-The [X workflow](docs/x.md) collects your own likes and bookmarks through the authenticated website API, with optional posts, replies, media and bookmark folders. It discovers account identity and current query IDs at runtime. Full source posts stay in ignored `.codex/tmp/x/`, with cache-first reads/search and optional private [S3 persistence](infra/x-cache/README.md). X sessions and collection data never enter GitHub or the website build.
-
-The X collector uses the Workers `workers --` transport. The legacy [Lambda bridge](docs/service-bridge-client.md) `bridge --` transport remains in the code for reference and prints a deprecation warning whenever invoked.
-
-## Reddit collections and cached sources
-
-The [Reddit workflow](docs/reddit.md) reads your own upvoted posts and saved posts/comments, with optional downvotes, hidden posts, submissions and comments. On macOS, `run.sh --direct-local refresh` uses authenticated Old Reddit JSON listings and reads individual sources as HTML. `--browser-local` selects the separately tested Chrome mode. Both use resumable scans, private cached search and optional [S3 persistence](infra/reddit-cache/README.md). Cloud live reads support explicit Workers `workers --` and Lambda `bridge --` transports. The Workers server passed live identity, listing, and comments reads. The Lambda fallback previously received HTTP 403. No sessions or collections enter GitHub or the website build.
+The [legacy YouTube cache](infra/youtube-cache/README.md), [X cache](infra/x-cache/README.md), [Reddit cache](infra/reddit-cache/README.md), and [Cloud runtime role](infra/cloud-runtime/README.md) retain their deployment and recovery references. For the MCP's S3 configuration, use its [cache documentation](https://github.com/yuitof/mcp-workers-bridge/blob/main/docs/manual.md#youtube-cache).

@@ -29,4 +29,4 @@ outputs = json.loads(subprocess.check_output(['aws', 'cloudformation', 'describe
     '--stack-name', stack, '--query', 'Stacks[0].Outputs', '--output', 'json']))
 values = {item['OutputKey']: item['OutputValue'] for item in outputs}
 atomic_json(root / '.codex/tmp/x/s3-config.json', {'bucket': values['BucketName'], 'region': 'us-west-1', 'stack': stack})
-print('Saved ignored X S3 configuration. Run bash tools/x/run.sh sync to persist the private archive.')
+print('Saved ignored S3 configuration for the legacy X archive.')
