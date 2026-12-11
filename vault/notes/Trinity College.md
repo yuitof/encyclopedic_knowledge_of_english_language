@@ -8,6 +8,12 @@ modified: "2026-12-11T18:56:36Z"
 
 A Trinity student belongs to both **Trinity College** and the **University of Cambridge**. The university’s departments organise degree courses, lectures, and exams, and the university awards the degree. Trinity provides accommodation and pastoral support and arranges small-group tutorials called **supervisions**. Students from different colleges studying the same subject can attend the same university lectures. [University of Cambridge, “Cambridge explained”](https://www.undergraduate.study.cam.ac.uk/student-life/why-cambridge/cambridge-explained)
 
-## Parallels in Japan
+## Great Court and Wren Library
 
-Trinity combines roles that Japanese universities typically divide between academic units and student residences. The University of Tokyo’s **College of Arts and Sciences** is an academic unit that provides the first two years of undergraduate education. **Waseda International Student House (WISH)** offers a parallel for residential learning, with a programme for students who live together in the dormitory. [University of Tokyo, College of Arts and Sciences](https://www.u-tokyo.ac.jp/en/academics/cas.html) · [Waseda University, WISH](https://www.waseda.jp/inst/rlc/en/student_dormitory/wish/concept/)
+![[trinity-college-great-court.jpg|Great Court at Trinity College, with its fountain, chapel and Great Gate]]
+
+**Great Court**, with the fountain in front of the chapel. [Photo by Andrew Dunn, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TrinityCollegeCamGreatCourt.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+
+![[trinity-college-wren-library.jpg|The Wren Library at Trinity College seen across a lawn]]
+
+**Wren Library**, Trinity College. [Photo by Richard August, resized, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wren_Library,_Trinity_College.jpg) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
