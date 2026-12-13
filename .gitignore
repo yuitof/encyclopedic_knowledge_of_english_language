@@ -9,14 +9,9 @@ Untitled*
 /vault/.obsidian/cache/
 /vault/.trash/
 
-# Private YouTube history, transcripts, sessions, dependencies and browser data.
-/.codex/tmp/youtube/
-
-# Private X collections, posts, sessions, API assets and dependencies.
-/.codex/tmp/x/
-
-# Private Reddit collections, sources, sessions and dependencies.
-/.codex/tmp/reddit/
+# Local Codex data and logs.
+/.codex/
+/error.log
 
 # Python bytecode for tracked workflows.
 __pycache__/
