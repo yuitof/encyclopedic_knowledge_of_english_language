@@ -1,8 +1,8 @@
 ---
 created: "2026-12-22T01:18:26Z"
-modified: "2026-12-22T01:18:26Z"
+modified: "2026-12-22T01:49:03Z"
 ---
-A **nose job** (/ˈnəʊz ˌdʒɒb/) is an informal term for an operation to reshape the nose. In casual speech it may also refer to nose surgery done to improve breathing. Common patterns are **get a nose job** and **have a nose job**. Compare [[boobjob|boob job]]. [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/nose-job)
+A **nose job** (/ˈnəʊz ˌdʒɒb/) is an informal term for an operation to reshape the nose. In casual speech it may also refer to nose surgery done to improve breathing. Common patterns are **get a nose job** and **have a nose job**. Compare the surgery sense of [[boobjob|boob job]]. [Cambridge Dictionary](https://dictionary.cambridge.org/dictionary/english/nose-job)
 
 ## Examples
 
