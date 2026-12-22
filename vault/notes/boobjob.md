@@ -1,6 +1,6 @@
 ---
 created: "2026-12-22T01:18:26Z"
-modified: "2026-12-22T01:49:03Z"
+modified: "2026-12-22T01:57:18Z"
 aliases:
   - boob job
 ---
@@ -8,7 +8,7 @@ In its common surgery sense, a **boob job** (/ˈbuːb ˌdʒɒb/) is informal [[p
 
 ## Sexual slang
 
-In sexual slang, **boob job** can also mean stimulation of the penis between a partner's breasts. This is a sex act, not a position like *doggy style*. Spelling it **boobjob** does not by itself distinguish the two senses. [Wiktionary](https://en.wiktionary.org/wiki/boob_job)
+In sexual slang, **boob job** can also mean stimulation of the penis between a partner's breasts. Like [[doggy style]], this sense belongs to informal sexual vocabulary. Spelling it **boobjob** does not by itself distinguish the two senses. [Wiktionary](https://en.wiktionary.org/wiki/boob_job)
 
 ## Boob job vs. breast job
 
