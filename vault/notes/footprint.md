@@ -1,12 +1,14 @@
 ---
 created: "2026-12-24T01:04:30Z"
-modified: "2026-12-24T01:04:30Z"
+modified: "2026-12-24T08:53:31Z"
 ---
 **footprint** (/ˈfʊtprɪnt/) is the amount of memory or storage space that a program occupies or requires. [Lenovo, “Footprint”](https://www.lenovo.com/us/en/glossary/footprint/)
 
 - **Memory footprint:** the amount of memory a program uses while running.
 - **Disk footprint:** the amount of disk space a program occupies.
 - **Small footprint:** a relatively low resource requirement.
+
+A footprint is the total space a program occupies, while [[overhead]] is the additional resource cost of supporting its main operations.
 
 ## Examples
 
